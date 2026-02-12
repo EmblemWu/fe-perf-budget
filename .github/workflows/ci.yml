@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+
+jobs:
+  quality-and-budget:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Install Playwright browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test
+
+      - name: Build with bundle analysis
+        run: pnpm build:analyze
+
+      - name: Bundle budget gate
+        run: pnpm budget:bundle
+
+      - name: Collect vitals via e2e
+        run: pnpm test:e2e
+
+      - name: Vitals budget gate
+        run: pnpm budget:vitals
+
+      - name: Build summary report
+        run: pnpm report:summary
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: perf-reports
+          path: |
+            artifacts/
+            playwright-report/
+            test-results/
+          if-no-files-found: warn

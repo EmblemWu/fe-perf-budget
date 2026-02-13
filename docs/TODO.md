@@ -1,50 +1,36 @@
-# TODO (Week1-Week8)
+# TODO (Resume-grade Iteration)
 
-## Week1 - 骨架与规范
+## Milestone 1 - 产品闭环（页面与路径）
 
-- [x] 初始化 React + TypeScript(strict) + Vite + pnpm
-- [x] 引入 ESLint / Prettier / Husky / Commitlint
-- [x] 建立基础页面结构（Home / Demo / Reports）
-- [x] CI 跑 lint/typecheck/test/build
+- [x] 新增业务化信息架构：`Home` / `Catalog` / `Detail` / `Favorites` / `Reports`
+- [x] 打通用户路径 A：`Catalog -> Detail -> Add Favorite`
+- [x] 打通用户路径 B：`Favorites -> Open Detail -> Remove/Clear`
+- [x] 路由保留 `Demo` 作为 Web Vitals 采样页
 
-## Week2 - 样板页面 + 基线
+## Milestone 2 - 异常与稳定性
 
-- [x] 完成 Demo 交互页（列表/搜索/弹层/交互事件）
-- [x] 引入 bundle 可视化报告生成（`artifacts/bundle/stats.html`）
-- [x] 编写预算思路草案（`docs/BUDGET.md`）
+- [x] 统一异步状态：加载态 / 空态 / 错误态 / 重试
+- [x] 增加全局 `GlobalErrorBoundary`
+- [x] 增加资源加载失败兜底：`ImageWithFallback`
+- [x] 保留故障注入参数：`?fail=1` / `?empty=1` / `?slowMode=1`
 
-## Week3 - Bundle Budget 门禁 1.0
+## Milestone 3 - 质量与自动化
 
-- [x] 实现 `scripts/check-bundle.mjs`
-- [x] CI 在 build 后执行 bundle budget gate
-- [x] 将失败结果明确输出到日志和 JSON 报告
+- [x] 单元测试覆盖关键状态函数（favorites store）
+- [x] e2e 新增关键业务路径（user-flow）
+- [x] e2e 保留 vitals 采样链路（budget gate 依赖）
+- [x] 本地验收：`pnpm lint/typecheck/test/build/test:e2e`
+- [x] CI 验收：quality + bundle budget + vitals budget 全绿
 
-## Week4 - 报告体系 1.0
+## Milestone 4 - 性能与证据
 
-- [x] 预算脚本输出结构化 JSON 报告
-- [x] 增加 `scripts/build-report.mjs` 汇总 markdown
-- [x] CI 上传 artifacts（bundle/vitals/report/playwright）
+- [x] 新增 `docs/PERF_LOG.md` 记录 baseline 与优化对比
+- [x] 优化 #1：路由级懒加载，降低主入口包体积
+- [x] 优化 #2：降低目录/详情请求延迟，缩短关键路径等待
+- [x] 提供可复现实验步骤（本地命令 + 对照指标）
 
-## Week5 - Vitals 采集 1.0（先记录）
+## Milestone 5 - 交付与部署
 
-- [x] 接入 `web-vitals` 并在页面采集 CLS/LCP/INP
-- [x] Playwright e2e 采集并写入 `artifacts/vitals/vitals.json`
-- [x] CI 保留 vitals 产物
-
-## Week6 - Vitals Budget 完善
-
-- [x] 实现 `scripts/check-vitals.mjs`
-- [x] 采用“2 次采样取最差值 + jitter buffer”策略
-- [x] 更新 `docs/BUDGET.md` 的阈值调整与误报处理策略
-
-## Week7 - Vitals 门禁生效 + 回归链路
-
-- [x] CI 增加 vitals budget gate
-- [x] 提供慢速开关（`?slowMode=1` / `SLOW_MODE=1`）演示回归
-- [x] 提供强制失败开关（`VITALS_BUDGET_FORCE_FAIL=1`）快速验证
-
-## Week8 - 收敛与打磨
-
-- [x] 收紧阈值并固化到 `scripts/budget-config.mjs`
-- [x] 完善 `README.md`、`docs/REPORTS.md`
-- [x] 完整验收命令可运行
+- [x] README 升级为面试可读版本（定位/架构/取舍/限制/运行/部署）
+- [x] 新增 GitHub Pages 部署工作流（`deploy-pages.yml`）
+- [x] 提供线上 Demo 链接

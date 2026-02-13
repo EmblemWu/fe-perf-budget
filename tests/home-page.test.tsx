@@ -10,6 +10,6 @@ test('renders home page heading', async () => {
   render(<RouterProvider router={router} />)
 
   expect(
-    await screen.findByRole('heading', { name: /performance budget system template/i }),
+    await screen.findByRole('heading', { name: /frontend performance governance console/i }),
   ).toBeInTheDocument()
 })

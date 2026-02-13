@@ -11,6 +11,7 @@ pnpm build:analyze
 产物：
 
 - `artifacts/bundle/stats.html`（可视化 treemap）
+- `artifacts/bundle/stats.json`
 
 2. Bundle 门禁
 
@@ -48,8 +49,13 @@ pnpm report:summary
 
 - 工作流：`.github/workflows/ci.yml`
 - 执行顺序：
-  - lint -> typecheck -> unit test -> build:analyze -> budget:bundle -> e2e(vitals) -> budget:vitals
-- 关键 artifact：
+  - lint -> typecheck -> unit test -> build:analyze -> budget:bundle -> e2e(vitals+user-flow) -> budget:vitals
+- artifact：
   - `artifacts/`
   - `playwright-report/`
   - `test-results/`
+
+## Pages 部署
+
+- 工作流：`.github/workflows/deploy-pages.yml`
+- 线上地址：`https://emblemwu.github.io/fe-perf-budget/`

@@ -1,33 +1,45 @@
 import { Link } from 'react-router-dom'
-import { clientBudget } from '../lib/budget/client-budget'
-import { StatCard } from '../ui/StatCard'
+
+const userPaths = [
+  {
+    title: 'Path A: Discover and Save',
+    steps: 'Browse catalog -> open detail -> add to favorites',
+  },
+  {
+    title: 'Path B: Manage and Verify',
+    steps: 'Open favorites -> review items -> remove/clear',
+  },
+]
 
 export function HomePage() {
   return (
     <section className="stack-lg">
       <div className="hero">
-        <h1>Performance Budget System Template</h1>
+        <h1>Frontend Performance Governance Console</h1>
         <p>
-          React + TypeScript demo project that includes budget checks for bundle size and Web Vitals
-          in CI.
+          Resume-grade delivery template: product workflow, observability, and budget gates in one
+          project.
         </p>
-        <Link to="/demo" className="button-link">
-          Open Demo Page
-        </Link>
+        <div className="actions-row">
+          <Link to="/components" className="button-link">
+            Browse Catalog
+          </Link>
+          <Link to="/favorites" className="button-link secondary-link">
+            Manage Favorites
+          </Link>
+        </div>
       </div>
 
-      <div className="card-grid">
-        <StatCard
-          title="Bundle Budget"
-          value={clientBudget.bundle.totalGzipBytes}
-          hint={`main entry <= ${clientBudget.bundle.mainEntryBytes}`}
-        />
-        <StatCard
-          title="LCP Budget"
-          value={clientBudget.vitals.LCP}
-          hint={`CLS <= ${clientBudget.vitals.CLS}, INP <= ${clientBudget.vitals.INP}`}
-        />
-      </div>
+      <section className="panel">
+        <h2>Two End-to-End User Paths</h2>
+        <ul className="result-list">
+          {userPaths.map((item) => (
+            <li key={item.title}>
+              <strong>{item.title}</strong>: {item.steps}
+            </li>
+          ))}
+        </ul>
+      </section>
     </section>
   )
 }

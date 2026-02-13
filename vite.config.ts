@@ -5,6 +5,7 @@ import { visualizer } from 'rollup-plugin-visualizer'
 const analyze = process.env.ANALYZE === 'true'
 
 export default defineConfig({
+  base: process.env.VITE_BASE_PATH ?? '/',
   plugins: [
     react(),
     visualizer({
